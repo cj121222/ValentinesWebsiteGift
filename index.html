@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+
+    <title>Valentines Gift 💕</title>
+  </head>
+
+  <body class="flex items-center justify-center min-h-screen">
+
+    <div class="video-background">
+      <video autoplay muted loop playsinline id="myVideo">
+        <source src="https://media.istockphoto.com/id/1321217380/video/many-hearts-and-illustrations-that-move.mp4?s=mp4-640x640-is&k=20&c=eA8Hx67x6EPZbMWBu5tRCX8g7KPyGeCrAFKomOWCE7Y=" type="video/mp4">
+        <source src="https://media.istockphoto.com/id/1321217380/video/many-hearts-and-illustrations-that-move.mp4?s=mp4-640x640-is&k=20&c=eA8Hx67x6EPZbMWBu5tRCX8g7KPyGeCrAFKomOWCE7Y=" type="video/webm">
+        Your browser does not support the video tag.
+      </video>
+    <!-- FIRST BOX -->
+    <div
+      id="box-1"
+      class="bg-[#eef7ee] border-4 border-black rounded-2xl shadow-[6px_6px_0px_black] p-8 text-center max-w-sm"
+    >
+      <h1 class="text-xl mb-6">Hello babyy!! I want to ask you smth...</h1>
+      <button
+        onclick="showMessage()"
+        class="bg-pink-500 hover:bg-pink-600 border-4 border-black shadow-[6px_6px_0px_black] text-white px-6 py-2 rounded-lg cursor-pointer"
+      >
+        Proceed
+      </button>
+    </div>
+
+    <!-- VALENTINE QUESTION -->
+    <div class="relative flex flex-col items-center justify-center space-y-10">
+      <div
+        id="memeBox"
+        class="hidden bg-[#eef7ee] border-4 border-black rounded-2xl shadow-[6px_6px_0px_black] p-5 text-center max-w-sm animate-[pop_0.4s_ease-out_forwards]"
+      >
+        <img id="memeCat" class="text-center w-50 h-50" />
+        <p id="memesMessage"></p>
+      </div>
+
+      <p id="attempts-count" class="mb-3 font-semibold"></p>
+      <div
+        id="box-2"
+        class="hidden bg-[#eef7ee] border-4 border-black rounded-2xl shadow-[6px_6px_0px_black] p-8 text-center max-w-sm animate-[pop_0.4s_ease-out_forwards]"
+      >
+        <h1 class="text-3xl mb-6 font-[Luckiest_Guy] text-[#3b2a2a]">
+          Baby will you be my valentine?
+        </h1>
+
+        <div class="flex justify-center gap-4 mb-4">
+          <button
+            id="yesBtn"
+            class="bg-green-500 hover:bg-green-400 border-4 border-black shadow-[6px_6px_0px_black] px-4 py-2 rounded-lg cursor-pointer"
+          >
+            Yes
+          </button>
+
+          <button
+            id="noBtn"
+            onclick="noClick()"
+            class="bg-red-500 hover:bg-red-400 border-4 border-black shadow-[6px_6px_0px_black] px-4 py-2 rounded-lg cursor-pointer"
+          >
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS POPUP -->
+    <div
+      id="successBox"
+      class="hidden fixed inset-0 flex items-center justify-center bg-black/40"
+    >
+      <div
+        class="bg-[#eef7ee] border-4 border-black rounded-2xl shadow-[6px_6px_0px_black] p-8 text-center max-w-sm animate-[pop_0.4s_ease-out_forwards]"
+      >
+        <img
+          src="https://media1.tenor.com/m/islKHV6ibh0AAAAd/kitty-cat.gif"
+          class="mx-auto mb-4 w-40 rounded-lg border-4 border-black shadow-[4px_4px_0px_black]"
+        />
+
+        <h1 class="text-xl font-semibold mb-2">I knew you would say yes! 💖</h1>
+
+        <button
+          onclick="showFinalPage()"
+          class="bg-green-500 hover:bg-green-400 border-4 border-black shadow-[6px_6px_0px_black] px-4 py-2 rounded-lg cursor-pointer"
+        >
+          Proceed
+        </button>
+      </div>
+    </div>
+
+    <!-- FINAL LOVE PAGE -->
+    <div
+      id="finalPage"
+      class="hidden fixed inset-0 flex items-center justify-center p-6"
+    >
+      <div
+        class="bg-[#eef7ee] border-4 border-black rounded-2xl shadow-[6px_6px_0px_black] p-8 max-w-lg text-center animate-[pop_0.5s_ease-out_forwards]"
+      >
+        <h1 class="text-2xl font-bold mb-2">
+          Thank you for saying YES ❤️ <br />
+          Happy Valentine's Day!
+        </h1>
+
+        <p class="mb-4 text-sm">Here are some of our favorite pictures📷🥺</p>
+
+        <div class="flex justify-center gap-4 mb-6">
+          <img
+            src="assets/received_828143185504287.jpeg"
+            class="w-32 h-40 object-cover rounded-lg border-4 border-black shadow-[4px_4px_0px_black]"
+          />
+          <img
+            src="assets/IMG_0012.JPG"
+            class="w-32 h-40 object-cover rounded-lg border-4 border-black shadow-[4px_4px_0px_black]"
+          />
+        </div>
+
+        <h2 class="font-semibold mb-2">Special Message to you:</h2>
+
+        <p class="text-sm leading-relaxed">
+          Hi my baby, I'm so sorry kung wala koi na hatag na any gifts or even
+          flowers. I just want you to know that i'm so in love in you as always.
+          Thank you for always taking care of me. I'm so proud to have you and
+          to be loved by you. I hope you like my simple gift to you. Belated
+          happy valentines and i love you so so much baby. mwa🥺❤️
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js">
+  
+    </script>
+  </body>
+</html>
